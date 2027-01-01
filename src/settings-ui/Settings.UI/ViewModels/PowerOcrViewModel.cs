@@ -19,6 +19,7 @@ using Microsoft.PowerToys.Settings.UI.Library.Interfaces;
 using Microsoft.PowerToys.Settings.UI.SerializationContext;
 using Microsoft.PowerToys.Settings.UI.Services;
 using Microsoft.UI.Dispatching;
+using PowerOCR.Core.Ocr;
 using Windows.Globalization;
 using Windows.Media.Ocr;
 
@@ -302,7 +303,13 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 
         internal void UpdateLanguages()
         {
-            UpdateLanguages(OcrEngine.AvailableRecognizerLanguages);
+            var languages = OcrEngine.AvailableRecognizerLanguages.ToList();
+            if (TesseractInstallation.IsBanglaInstalled())
+            {
+                languages.Add(new Language(TesseractInstallation.BanglaLanguageTag));
+            }
+
+            UpdateLanguages(languages);
         }
 
         internal void UpdateLanguages(IEnumerable<Language> ocrLanguages)

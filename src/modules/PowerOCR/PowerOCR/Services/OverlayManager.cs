@@ -18,6 +18,7 @@ using Microsoft.PowerToys.Telemetry;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml.Media.Imaging;
 using PowerOCR.Core.Models;
+using PowerOCR.Core.Ocr;
 using PowerOCR.Core.Services;
 using PowerOCR.Helpers;
 using PowerOCR.Models;
@@ -447,6 +448,11 @@ internal sealed partial class OverlayManager : IOverlayManager
         foreach (var lang in recognizers)
         {
             viewModel.Languages.Add(lang);
+        }
+
+        if (TesseractInstallation.IsBanglaInstalled())
+        {
+            viewModel.Languages.Add(new Language(TesseractInstallation.BanglaLanguageTag));
         }
 
         if (viewModel.Languages.Count == 0)

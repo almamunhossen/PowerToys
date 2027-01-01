@@ -31,6 +31,19 @@ OCR capabilities depend on the basic language capability for the same language. 
 ## How it works
 Text Extractor captures the screen content and uses OCR to identify and extract text from the selected area. Users can select a region of the screen, and Text Extractor will convert any visible text in that region into copyable text.
 
+### Bangla
+
+Windows has no OCR pack for Bangla, so Text Extractor uses [Tesseract](https://github.com/tesseract-ocr/tesseract) for it when the user has installed it. PowerToys does not ship Tesseract.
+
+**বাংলা** appears in the overlay and in Settings when both of these files exist:
+
+- `%ProgramFiles%\Tesseract-OCR\tesseract.exe`
+- `%ProgramFiles%\Tesseract-OCR\tessdata\ben.traineddata`
+
+Other locations, including `PATH`, are ignored on purpose. Text Extractor can run elevated and must not start a program from a folder that a standard user can change.
+
+`OcrRecognizerSelector` sends Bangla to `TesseractOcrRecognizer` and all other languages to `WindowsOcrRecognizer`.
+
 ## Architecture
 
 ### Components
